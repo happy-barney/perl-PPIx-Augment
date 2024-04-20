@@ -33,6 +33,7 @@ package PPIx::Refactoring::Repair::Critic::Policy {
 			return ppi_exclude unless grep { $current->isa ($_) } @applies_to;
 			return ppi_exclude unless my $violation = $policy->violates ($current, $perl_critic);
 			return ppi_exclude if $perl_critic->line_is_disabled_for_policy ($violation->location->[0], $self->critic_policy);
+
 			return ppi_include;
 		};
 	}
