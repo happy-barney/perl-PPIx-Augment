@@ -87,6 +87,7 @@ use_ok q (PPIx::Augment::Token::Unknown);
 use_ok q (PPIx::Augment::Token::Whitespace);
 use_ok q (PPIx::Augment::Token::Word);
 use_ok q (PPIx::Augment::Utils);
+use_ok q (PPIx::Refactoring::Repair::Critic::Policy);
 
 had_no_warnings;
 done_testing;

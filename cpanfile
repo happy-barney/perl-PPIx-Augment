@@ -6,6 +6,7 @@ requires "Exporter::Tiny" => "0";
 requires "Module::Find" => "0";
 requires "Module::Load" => "0";
 requires "PPI" => "v1.278.0";
+requires "Perl::Critic" => "v1.152.0";
 requires "Ref::Util" => "0";
 requires "Safe::Isa" => "0";
 requires "Scalar::Util" => "0";

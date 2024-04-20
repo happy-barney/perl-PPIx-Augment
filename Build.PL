@@ -28,6 +28,7 @@ my %module_build_args = (
     "Module::Find" => 0,
     "Module::Load" => 0,
     "PPI" => "v1.278.0",
+    "Perl::Critic" => "v1.152.0",
     "Ref::Util" => 0,
     "Safe::Isa" => 0,
     "Scalar::Util" => 0,
