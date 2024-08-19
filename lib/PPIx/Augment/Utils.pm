@@ -657,6 +657,12 @@ package PPIx::Augment::Utils {
 		return _build_element (PPI::Statement::Include::, @_);
 	}
 
+	sub build_structure_list            :Exported(builder) {
+		my $list = _build_element (PPI::Structure::List::, [ build_token_structure ('(') ], @_);
+		$list->{finish} = build_token_structure (')');
+		return $list;
+	}
+
 	sub build_token_cast ($)            :Exported(builder) {
 		state $cast_operators = [ split qr ( ), q (% @ $ $# %* @* $* $#*) ];
 		return _build_token
@@ -666,7 +672,7 @@ package PPIx::Augment::Utils {
 
 	sub build_token_comment ($)         :Exported(builder) {
 		return _build_token
-			{ PPI::Token::Comment::, qr (^#) },
+			{ PPI::Token::Comment::, qr (^[ \t]*#) },
 			@_
 	}
 
@@ -836,7 +842,7 @@ package PPIx::Augment::Utils {
 
 	sub build_token_word ($)            :Exported(builder) {
 		return _build_token
-			{ PPI::Token::Word:: => qr (^ (?! \d) \w+ $)x },
+			{ PPI::Token::Word:: => qr (^ (?! 0) \w+ (?: :: \w+)* (?: ::)? $)x },
 			@_
 	}
 
@@ -893,6 +899,10 @@ package PPIx::Augment::Utils {
 		my $result = Ref::Util::is_plain_coderef ($code) ? $code->() : $code;
 
 		return $result ? ppi_exclude : ppi_include;
+	}
+
+	sub it_is_operator_arrow            :Exported(classification) {
+		return it_is_token_operator (&element, q (->), @_);
 	}
 
 	sub it_is_operator_defined_or       :Exported(classification) {
