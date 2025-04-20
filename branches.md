@@ -31,3 +31,7 @@ Refactorings:
 - repair Perl::Critic policies
 - repair Layout (aka tidy but deterministic)
 - upgrade / downgrade versioned constructs
+
+# refactoring-repair-perl-critic
+
+development branch for refactorings repairing Perl::Critic policies
