@@ -35,13 +35,21 @@ package PPIx::Augment::Utils {
 			unless it_is_node $element
 			;
 
-		$first = child_index ($element, $first) // die q (First is not child of an element)
-			if it_is_element ($first)
-			;
+		if (ref $first) {
+			die q (First is not child of an element.)
+				unless $element == parent ($first)
+				;
 
-		$first = child_index ($element, $first) // die q (Last is not child of an element)
-			if it_is_element ($first)
-			;
+			$first = child_index ($first);
+		}
+
+		if (ref $last) {
+			die q (Last is not child of an element.)
+				unless $element == parent ($last)
+				;
+
+			$last = child_index ($last);
+		}
 
 		my @all = $element->$method;
 
@@ -442,6 +450,10 @@ package PPIx::Augment::Utils {
 	sub child_index                     :Exported(accessor) {
 		my $element = &element;
 
+		return $element
+			unless ref $element
+			;
+
 		my @children = children (parent ($element));
 		for my $index (0 .. $#children) {
 			next unless $children[$index] == $element;
@@ -632,6 +644,9 @@ package PPIx::Augment::Utils {
 
 	sub build_semicolon ()              :Exported(builder) {
 		return build_token_structure (q (;));
+	}
+
+	sub build_structure_list            :Exported(builder) {
 	}
 
 	sub build_statement_expression      :Exported(builder) {
