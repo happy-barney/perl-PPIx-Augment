@@ -35,6 +35,14 @@ package PPIx::Augment::Utils {
 			unless it_is_node $element
 			;
 
+		$first = child_index ($element, $first) // die q (First is not child of an element)
+			if it_is_element ($first)
+			;
+
+		$first = child_index ($element, $first) // die q (Last is not child of an element)
+			if it_is_element ($first)
+			;
+
 		my @all = $element->$method;
 
 		$first = _array_index (scalar @all, $first // 0);
