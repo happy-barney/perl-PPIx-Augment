@@ -237,7 +237,7 @@ sub expect_instance_of {
 }
 
 sub expect_no_element () {
-	return q ();
+	& expect_false
 }
 
 sub expect_nodeset {

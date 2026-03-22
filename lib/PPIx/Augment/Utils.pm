@@ -103,6 +103,21 @@ Unless specified otherwise, all functions work with L</effective element>.
 
 Returns L</current element>.
 
+=head2 element
+
+Returns L</effective element>.
+
+Assumed usage in functions accepting L</effective_element>, leveraging Perl
+magic when calling function with C<&> and without arguments.
+
+Returns first argument (and shifts them) if first argument looks like an element,
+otherwise uses L</current element>.
+
+    sub my_classification {
+        my $effective_element = &element;
+        my @arguments = @_;
+    }
+
 =head1 BUILDER FUNCTIONS
 
 Helper functions to construct new L<PPI> / L<PPIx::Augment> elements,

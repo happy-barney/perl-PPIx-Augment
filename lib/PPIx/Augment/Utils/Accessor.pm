@@ -6,11 +6,26 @@ package PPIx::Augment::Utils::Accessor {
 	use PPIx::Augment::Internals::Exporter qw (:attributes);
 
 	use PPI v1.278;
+	use Scalar::Util qw ();
 
 	sub current ();
+	sub element;
 
 	sub current ()                      :Exported {
 		return $_;
+	}
+
+	sub element                         :Exported {
+		return current
+			unless Scalar::Util::blessed ($_[0])
+			;
+
+		return shift
+			if $_[0]->isa (PPI::Element::)
+			;
+
+
+		return current;
 	}
 
 	1;

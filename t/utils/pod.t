@@ -23,6 +23,7 @@ assume_pod_sections
 	],
 	q (head1 ACCESSOR FUNCTIONS) => [
 		q (head2 current ()),
+		q (head2 element),
 	],
 	q (head1 BUILDER FUNCTIONS) => [
 	],
