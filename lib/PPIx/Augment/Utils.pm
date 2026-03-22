@@ -99,6 +99,10 @@ All accessor functions recognize C</no element> and return the corresponding val
 
 Unless specified otherwise, all functions work with L</effective element>.
 
+=head2 current ()
+
+Returns L</current element>.
+
 =head1 BUILDER FUNCTIONS
 
 Helper functions to construct new L<PPI> / L<PPIx::Augment> elements,

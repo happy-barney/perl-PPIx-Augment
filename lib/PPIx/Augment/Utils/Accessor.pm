@@ -7,6 +7,12 @@ package PPIx::Augment::Utils::Accessor {
 
 	use PPI v1.278;
 
+	sub current ();
+
+	sub current ()                      :Exported {
+		return $_;
+	}
+
 	1;
 }
 
