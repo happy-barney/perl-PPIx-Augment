@@ -8,8 +8,11 @@ package PPIx::Augment::Utils::Accessor {
 	use PPI v1.278;
 	use Scalar::Util qw ();
 
+	use PPIx::Augment::DOM::No_Element;
+
 	sub current ();
 	sub element;
+	sub no_element ();
 
 	sub current ()                      :Exported {
 		return $_;
@@ -22,10 +25,14 @@ package PPIx::Augment::Utils::Accessor {
 
 		return shift
 			if $_[0]->isa (PPI::Element::)
+			|| $_[0]->isa (PPIx::Augment::DOM::No_Element::)
 			;
 
-
 		return current;
+	}
+
+	sub no_element ()                   :Exported {
+		return PPIx::Augment::DOM::No_Element::->new;
 	}
 
 	1;

@@ -118,6 +118,12 @@ otherwise uses L</current element>.
         my @arguments = @_;
     }
 
+=head2 no_element ()
+
+Returns value representing meaning "there is no element".
+Returned value is blessed object, supporting all L<PPI::Element> and L<PPI::Node>
+methods implemented to return reasonable "there is no element".
+
 =head1 BUILDER FUNCTIONS
 
 Helper functions to construct new L<PPI> / L<PPIx::Augment> elements,

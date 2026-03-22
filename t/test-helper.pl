@@ -14,6 +14,7 @@ use Scalar::Util;
 use Test::YAFT qw (:all), it => { -as => q (assume) };
 
 use PPIx::Augment;
+use PPIx::Augment::DOM::No_Element;
 use PPIx::Augment::Utils;
 
 BEGIN {
@@ -238,6 +239,7 @@ sub expect_instance_of {
 
 sub expect_no_element () {
 	& expect_false
+	& expect_blessed (PPIx::Augment::DOM::No_Element::)
 }
 
 sub expect_nodeset {
