@@ -81,12 +81,18 @@ L</current element> otherwise.
 
 =item no element
 
-False value returned by element accessor when there is no such element.
-Value is compatible with <PPI> as an empty string.
+A false value returned by an element accessor when there is no element to be returned.
+The value is compatible with L<PPI> (as an empty string).
 
-Value supports all L<PPI::Element> / L<PPI::Node> methods.
+The value is an instance of a class that:
 
-See L</PPIx::Augment::DOM::No_Element> for more.
+=over
+
+=item evaluates to false
+
+=item mimics PPI elements by returning safe false values
+
+=back
 
 =back
 
