@@ -18,4 +18,12 @@ Tools to make life easier
     - [X] implementation
     - [ ] documentation
     - [ ] tests
-- [ ] Attributes
+- [-] Attributes [0/1]
+  - [-] Exported [2/3]
+    - [X] implementation
+    - [ ] documentation
+    - [X] tests
+  - [-] Exportable [2/3]
+    - [X] implementation
+    - [ ] documentation
+    - [X] tests
