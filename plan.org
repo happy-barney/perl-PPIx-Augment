@@ -5,5 +5,17 @@
 
 Tools to make life easier
 
-- [ ] Internal functions
+- [-] Internal functions [0/3]
+  - [-] ensure_isa [1/3]
+    - [X] implementation
+    - [ ] documentation
+    - [ ] tests
+  - [-] flatten_array [1/3]
+    - [X] implementation
+    - [ ] documentation
+    - [ ] tests
+  - [-] push_unique_string [1/3]
+    - [X] implementation
+    - [ ] documentation
+    - [ ] tests
 - [ ] Attributes
