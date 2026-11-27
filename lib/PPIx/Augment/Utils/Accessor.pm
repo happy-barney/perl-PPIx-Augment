@@ -14,6 +14,27 @@ package PPIx::Augment::Utils::Accessor {
 	sub element;
 	sub no_element ();
 
+	sub _accessor {
+		my ($method, $element, @args) = @_;
+
+		return $element->$method (@args)
+			if $element
+			&& $element->can ($method)
+			;
+
+		return;
+	}
+
+	sub _accessor_scalar {
+		my ($method, $element, @args) = @_;
+
+		return scalar (&_accessor) || PPIx::Augment::DOM::No_Element::>$method;
+	}
+
+	sub child                           :Exported {
+		return _accessor_scalar (child => &element, @_);
+	}
+
 	sub current ()                      :Exported {
 		return $_;
 	}
@@ -31,8 +52,64 @@ package PPIx::Augment::Utils::Accessor {
 		return current;
 	}
 
+	sub first_child                     :Exported {
+		return _accessor_scalar (child => &element, 0);
+	}
+
+	sub first_token                     :Exported {
+		return _accessor_scalar (first_token => &element);
+	}
+
+	sub last_child                      :Exported {
+		return _accessor_scalar (child => &element, -1);
+	}
+
+	sub last_token                      :Exported {
+		return _accessor_scalar (last_token => &element);
+	}
+
+	sub next_sibling                    :Exported {
+		return _accessor_scalar (next_sibling => &element);
+	}
+
+	sub next_token                      :Exported {
+		return _accessor_scalar (next_token => &element);
+	}
+
 	sub no_element ()                   :Exported {
 		return PPIx::Augment::DOM::No_Element::->new;
+	}
+
+	sub parent                          :Exported {
+		return _accessor_scalar (parent => &element);
+	}
+
+	sub previous_sibling                :Exported {
+		return _accessor_scalar (previous_sibling => &element);
+	}
+
+	sub previous_token                  :Exported;
+		return _accessor_scalar (previous_token => &element);
+	}
+
+	sub schild                          :Exported {
+		return _accessor_scalar_node (schild => &element, @_);
+	}
+
+	sub schildren                       :Exported {
+		return _accessor_children (schildren => &element, @_);
+	}
+
+	sub snext_sibling                   :Exported {
+		return _accessor_scalar (snext_sibling => &element);
+	}
+
+	sub sprevious_sibling               :Exported {
+		return _accessor_scalar (sprevious_sibling => &element);
+	}
+
+	sub top_element                     :Exported {
+		return _accessor_scalar (top => &element);
 	}
 
 	1;
